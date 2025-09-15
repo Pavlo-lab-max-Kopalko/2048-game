@@ -75,10 +75,12 @@ function rewriteNumbers(startState) {
   }
 }
 
+let isStarted = false;
+
 button.addEventListener('click', () => {
   scoreGame();
 
-  if (button.textContent === 'Start') {
+  if (!isStarted) {
     game.start();
 
     const startState = game.getState();
@@ -88,6 +90,8 @@ button.addEventListener('click', () => {
     button.textContent = 'Restart';
     button.classList.remove('start');
     button.classList.add('restart');
+
+    isStarted = true;
   } else {
     game.restart();
 
@@ -100,13 +104,15 @@ button.addEventListener('click', () => {
     loseMessage.classList.add('hidden');
     winMessage.classList.add('hidden');
     score.innerHTML = `Score: 0`;
+
+    isStarted = false;
   }
 
   showStatus();
 });
 
 document.addEventListener('keydown', (e) => {
-  if (button.textContent === 'Restart') {
+  if (isStarted) {
     scoreGame();
 
     switch (e.key) {
