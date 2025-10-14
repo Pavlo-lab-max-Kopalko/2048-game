@@ -1,3 +1,4 @@
+/* eslint-disable standard/computed-property-even-spacing */
 'use strict';
 
 /**
@@ -94,10 +95,10 @@ class Game {
     };
 
     this.resultNumbers = (numbersResult, fourNumbers) => {
-      for (let j = 0; j < fourNumbers.length; ) {
+      for (let j = 0; j < fourNumbers.length;) {
         if (
-          fourNumbers[j] === fourNumbers[j + 1] &&
-          fourNumbers[j + 1] === fourNumbers[j + 2]
+          fourNumbers[j] === fourNumbers[j + 1]
+          && fourNumbers[j + 1] === fourNumbers[j + 2]
         ) {
           // when we have three in a row the same numbers
           // at first we add a number twice as large as one of them
@@ -119,8 +120,8 @@ class Game {
 
           continue;
         } else if (
-          fourNumbers[0] === fourNumbers[0 + 1] &&
-          fourNumbers[0 + 2] === fourNumbers[0 + 3]
+          fourNumbers[0] === fourNumbers[0 + 1]
+          && fourNumbers[0 + 2] === fourNumbers[0 + 3]
         ) {
           // when we have four in a row the same numbers
           // we add two numbers twice as large as one of them
@@ -143,10 +144,10 @@ class Game {
     };
 
     this.resultNumbersRightDown = (numbersResult, fourNumbers) => {
-      for (let j = 0; j < fourNumbers.length; ) {
+      for (let j = 0; j < fourNumbers.length;) {
         if (
-          fourNumbers[j] === fourNumbers[j + 1] &&
-          fourNumbers[j + 1] === fourNumbers[j + 2]
+          fourNumbers[j] === fourNumbers[j + 1]
+          && fourNumbers[j + 1] === fourNumbers[j + 2]
         ) {
           // when we have three in a row the same numbers
           // at first we add a number twice as large as one of them
@@ -168,8 +169,8 @@ class Game {
 
           continue;
         } else if (
-          fourNumbers[0] === fourNumbers[0 + 1] &&
-          fourNumbers[0 + 2] === fourNumbers[0 + 3]
+          fourNumbers[0] === fourNumbers[0 + 1]
+          && fourNumbers[0 + 2] === fourNumbers[0 + 3]
         ) {
           // when we have four in a row the same numbers
           // we add two numbers twice as large as one of them
@@ -475,8 +476,8 @@ class Game {
     if (isArrayChenged) {
       const firstCoordinate = randomCoordinates();
 
-      state[copyCoords[firstCoordinate][0]][copyCoords[firstCoordinate][1]] =
-        Math.random() < 0.9 ? 2 : 4;
+      state[copyCoords[firstCoordinate][0]][copyCoords[firstCoordinate][1]]
+        = Math.random() < 0.9 ? 2 : 4;
     }
 
     const gameOver = isGameOver(state);
